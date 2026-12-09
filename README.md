@@ -75,6 +75,45 @@ Use outputs from the Prediction Engine for results, and feed those into the Reas
 
 ---
 
+## Testing
+
+Install pytest into the environment that already has the project dependencies:
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest -q
+```
+
+Use the `pytest` command from the repository root. The existing root-level
+`pytest.py` sample shares the installed package's name, so `python -m pytest`
+from this directory runs that sample instead of the test runner. The sample
+and existing application files are left unchanged.
+
+`pytest.ini` limits discovery to `tests/test_*.py`. Coverage starts with:
+
+| Project files | Checks |
+| --- | --- |
+| `probability_models.py` | Statistical formulas, equal ratings, zero denominators, Elo updates |
+| `predict.py` | Rating lookup, missing teams, all four registered season models |
+| `frontend_services.py` | Team normalization, probability display, profiles, repeatable seasons and aggregate results |
+| `train_rf_data.py`, `player_injection.py` | Player aggregation, archetype flags, roster filtering and formatting |
+
+Database and schedule checks use temporary SQLite/CSV fixtures. Random draws
+are controlled for repeatable results. The suite does not call external APIs,
+train models, or modify the shipped databases or model artifact.
+
+`Main.py` and `streamlit_app.py` are entry points; their shared prediction and
+service logic is covered above. Interactive Finder scripts, scraping/reset
+scripts, full model training/inference, and legacy rating pipelines are outside
+this initial suite. In particular, `Finders/z_db_to_rating_test.py` and the two
+`Legacy_Files/Ratings/*_test.py` files are legacy scripts with old import/path
+assumptions, not pytest test cases, and are not automatically collected.
+
+Failures and errors should be reported as observed; adding this suite does not
+change application logic to make checks pass.
+
+---
+
 ## Roadmap
 
 *

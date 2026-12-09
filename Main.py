@@ -1,4 +1,4 @@
-
+import pytest
 # Main.py
 from predict import simulate_season
 from probability_models import MODEL_REGISTRY

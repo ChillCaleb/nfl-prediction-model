@@ -1,0 +1,2 @@
+# Optional standalone data preview; separate from application dependencies.
+nflreadpy==0.1.5
