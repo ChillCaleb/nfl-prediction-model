@@ -2,10 +2,12 @@ import os
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+# Classify the player's archetype using position-specific rules.
 def get_archetype(pos, base_row, adv_row, snap_row=None):
     pos = pos.upper()
     row = adv_row.iloc[0] if not adv_row.empty else {}
 
+    # Read a numeric stat using the existing missing-value default.
     def val(r, col):
         try:
             return float(r.get(col, 0)) if col in r else 0.0

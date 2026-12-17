@@ -38,12 +38,14 @@ ratings_2023 = {
 }
 
 # Modifier to adjust a base rating according to opponent difficulty
+# Scale a base rating by the team's schedule strength.
 def apply_sos_modifier(base_rating, team_abbr, sos_dict, league_avg):
     team_sos = sos_dict.get(team_abbr, league_avg)  # Get the team's schedule difficulty
     modifier = team_sos / league_avg  # Calculate how it compares to average
     return base_rating * modifier  # Scale the rating accordingly
 
 # Core SoS function that calculates average opponent strength per team
+# Average the available opponent ratings for each team.
 def calculate_strength_of_schedule(schedule_df, ratings_2023):
     print("📥 Cleaning and preparing schedule data...")
     schedule_df = schedule_df.dropna(subset=["Winner/tie", "Loser/tie"])  # Remove games with missing teams
@@ -62,6 +64,7 @@ def calculate_strength_of_schedule(schedule_df, ratings_2023):
     return sos
 
 # Top-level access point for SoS and league average
+# Load the schedule and return its strength-of-schedule context.
 def get_sos_info():
     print("📄 Loading NFL schedule CSV...")
     schedule_df = get_schedule_df()  # Load from data_loader

@@ -5,9 +5,11 @@ from Ratings.Defense.dl import rate_dl
 from Ratings.Defense.lb import rate_lb
 from Ratings.Defense.safety import rate_safety
 
+# Find a player's matching row in a stats table.
 def safe_match(name, df, key="Player"):
     return df[df[key].str.lower().str.strip() == name.lower().strip()]
 
+# Read defensive player data and calculate the team's profile.
 def run_defense_profile(team, db_path):
     conn = sqlite3.connect(db_path)
     try:
@@ -117,6 +119,6 @@ def run_defense_profile(team, db_path):
         conn.close()
 
 if __name__ == "__main__":
-    db_path = "Database/nfl_player_data.db"
+    db_path = "database/nfl_player_data.db"
     team = input("Enter team (e.g. 'ravens'): ").strip().lower()
     run_defense_profile(team, db_path)

@@ -1,5 +1,6 @@
 overall_weights = (0.4, 0.4, 0.2)  # offense, defense, special teams
 
+# Combine the team's existing rating components.
 def calc_overall_rating(team_abbr, sos_dict, league_avg):
     offense = calc_total_offense(team_abbr, sos_dict, league_avg)
     defense = calc_total_defense(team_abbr, sos_dict, league_avg)
@@ -16,6 +17,7 @@ def calc_overall_rating(team_abbr, sos_dict, league_avg):
     update_df(team_abbr, overall_rating=score)
     return score
 
+# Run a season in schedule order with the selected probability model.
 def simulate_season(sos_dict, league_avg, model_name="outperform"):
     from Engine.probability_models import MODEL_REGISTRY, logistic_win_probability
 

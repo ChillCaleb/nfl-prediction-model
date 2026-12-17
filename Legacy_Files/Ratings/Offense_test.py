@@ -6,6 +6,7 @@ from Ratings.Offense.wr import rate_wr
 from Ratings.Offense.te import rate_te
 from Ratings.Offense.ol import rate_ol
 
+# Combine position ratings for the scoring offense profile.
 def calculate_scoring_offense(qb, rb, ol, wr1, wr2, te):
     return round(
         0.30 * qb +
@@ -17,6 +18,7 @@ def calculate_scoring_offense(qb, rb, ol, wr1, wr2, te):
         2
     )
 
+# Combine blocking and ball-carrier ratings for the rushing profile.
 def calculate_rushing_offense(ol, rb, qb_rush):
     return round(
         0.50 * ol +
@@ -25,6 +27,7 @@ def calculate_rushing_offense(ol, rb, qb_rush):
         2
     )
 
+# Combine position ratings for the passing offense profile.
 def calculate_passing_offense(qb, ol, wr1, wr2, te):
     return round(
         0.30 * qb +
@@ -35,6 +38,7 @@ def calculate_passing_offense(qb, ol, wr1, wr2, te):
         2
     )
 
+# Read player data and calculate the team's offense profile.
 def calculate_offensive_profile(team, db_path, verbose=True):
     conn = sqlite3.connect(db_path)
     try:
@@ -124,7 +128,7 @@ def calculate_offensive_profile(team, db_path, verbose=True):
 
 if __name__ == "__main__":
     team = input("Enter team (e.g. 'lions'): ").strip()
-    db_path = "Database/nfl_player_data.db"
+    db_path = "database/nfl_player_data.db"
     result = calculate_offensive_profile(team, db_path)
 
     if result:

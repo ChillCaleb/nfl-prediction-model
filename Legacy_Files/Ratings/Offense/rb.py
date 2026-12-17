@@ -2,12 +2,14 @@ import sqlite3
 import pandas as pd
 import os
 
+# Calculate a running back's rating from the available stats.
 def rate_rb(combo_row, adv_rush_row, adv_recv_row, return_archetype=False, verbose=False):
     """
     Granular RB rating with all-purpose additive logic.
     Archetypes provide bonus, no caps.
     """
     try:
+        # Read a stat using the existing numeric fallback.
         def get_val(row, col):
             return float(row[col]) if col in row and pd.notnull(row[col]) else 0.0
 

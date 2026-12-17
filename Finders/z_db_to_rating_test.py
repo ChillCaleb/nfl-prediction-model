@@ -12,7 +12,7 @@ sys.modules["cb"] = cb
 spec.loader.exec_module(cb)
 
 # --- CONNECT TO DATABASE ---
-db_path = "NFL_predict/Database/nfl_player_data.db"
+db_path = "NFL_predict/database/nfl_player_data.db"
 conn = sqlite3.connect(db_path)
 def_df = pd.read_sql_query("SELECT * FROM team_broncos_defense", conn)
 adv_df = pd.read_sql_query("SELECT * FROM team_broncos_advanced_defense", conn)

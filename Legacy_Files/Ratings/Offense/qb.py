@@ -2,8 +2,10 @@ import sqlite3
 import pandas as pd
 import os
 
+# Calculate a quarterback's rating from the available stats.
 def rate_qb(passing_row, adv_passing_row, adv_rushing_row=None, verbose=False):
     try:
+        # Read a stat using the existing numeric fallback.
         def get_val(row, col):
             return float(row[col]) if col in row and pd.notnull(row[col]) else 0.0
 

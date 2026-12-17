@@ -2,12 +2,14 @@ import sqlite3
 import pandas as pd
 import os
 
+# Calculate a wide receiver's rating from the available stats.
 def rate_wr(row, return_archetype=False, verbose=False):
     """
     Granular rating system for WRs based on yards, TDs, 1Ds, receptions, and errors.
     Archetypes apply bonus/penalty modifiers only.
     """
     try:
+        # Read a stat using the existing numeric fallback.
         def get_val(col):
             if col in row:
                 val = row[col]

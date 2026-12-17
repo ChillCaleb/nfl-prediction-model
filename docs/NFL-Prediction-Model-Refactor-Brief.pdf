@@ -1,0 +1,298 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R  >>
+endobj
+6 0 obj
+<< /Length 3117 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (Refactor direction) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (1 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (Working decision) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 632 Tm (Clean up the Python code first. Trace the supported entry points, disentangle live code) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 617 Tm (from legacy scripts, and protect visible behavior with pytest. The internal design and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 602 Tm (implementation can change. A live data cutover can legitimately change inputs and outputs) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 587 Tm (and should be reviewed on its own.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 557 Tm (What success looks like) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 538 Tm (With the current databases, schedule, model and seed, the same screens, CLI results,) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 523 Tm (matchup probabilities, and season results are produced. The app does less repeated work) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 508 Tm (and has clearer boundaries between presentation, calculation, data access and refresh.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 478 Tm (Current stack) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 459 Tm (Python 3.12 in Docker, Streamlit for the UI and web server, SQLite and CSV for data, and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 444 Tm (a saved scikit-learn random forest. The documented deployment target is Cloud Run. Groq) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 429 Tm (summaries are optional. The nflverse importer and AWS refresh architecture are planned) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 414 Tm (work.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 384 Tm (Proposed AWS design) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 365 Tm (The original plan uses nflverse as the feed, S3 for raw snapshots, DynamoDB for keyed) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 350 Tm (reads, a repository layer that owns database access, FastAPI for status and triggers, and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 335 Tm (Fargate for irregular updates. IAM roles scope access per component. The audit favors) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 320 Tm (sequencing these decisions after code cleanup and query verification.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 290 Tm (Scope of verification) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 271 Tm (The repository and its SQLite schemas were inspected. The pytest baseline was run.) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 256 Tm (External endpoints were identified from source and were not exercised. Loading times were) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 241 Tm (not benchmarked. No application code was changed during the audit.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R  >>
+endobj
+8 0 obj
+<< /Length 3359 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (Live and legacy code) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (2 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (Streamlit and prediction paths) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 632 Tm (streamlit_app.py calls frontend_services.py, which uses legacy team aliases,) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 617 Tm (Full_Schedule.csv and team-stat CSVs. Its ML matchup path loads helpers from) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 602 Tm (AI_simulate.py, feature functions from train_rf_data.py, and player vectors via) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 587 Tm (player_injection.py. Main.py uses predict.py. Both prediction and training use the legacy) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 572 Tm (schedule loader.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 542 Tm (Legacy code with different levels of use) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 523 Tm (Legacy_Files/Engine/data_loader.py contains the active schedule loader and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 508 Tm (load_all_team_csvs\(\), which has no in-repo callers and builds paths without reading the) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 493 Tm (files. Matchup.py is a separate CLI that calls Finders. Check whether that CLI is) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 478 Tm (supported before retiring its dependencies.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 448 Tm (External endpoints) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 429 Tm (The Pro Football Reference URLs found in Unused/scraping_scripts belong to standalone) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 414 Tm (scrapers with no app callers found. The Groq chat endpoint in groq_utils.py is on a live) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 399 Tm (optional request path. The nflverse preview uses nflreadpy.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 369 Tm (Database and writer drift) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 350 Tm (Database/nfl_player_data.db stores passing, rushing and receiving, defense, advanced) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 335 Tm (splits and snap counts. Database/nfl_ratings.db stores offense and defense player and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 320 Tm (team ratings. Together they are about 1.3 MB. Defense_rundown.py writes generic) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 305 Tm (player_ratings and team_ratings while the application reads Defensive_player_ratings and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 290 Tm (Defensive_team_ratings.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 260 Tm (Preserve caller semantics) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 241 Tm (The CLI fetches a team rating while the frontend groups and averages team rows. Check) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 226 Tm (duplicate rows and compare outputs before combining these paths. Preserve aliases,) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 211 Tm (missing-value defaults, filtering, ranking, model feature order and displayed rounding.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R  >>
+endobj
+10 0 obj
+<< /Length 3261 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (Dependency inventory) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (3 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (Frontend and serving) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 632 Tm (streamlit >=1.36,<2 runs the UI, web server, widgets, dataframes and session state.) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 617 Tm (Docker installs the app requirements and serves Streamlit. There is no project-owned) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 602 Tm (Node.js or React build in the repo.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 572 Tm (Data and numerical work) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 553 Tm (pandas >=2.0,<3 reads SQLite and CSV, transforms tables and aggregates standings. numpy) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 538 Tm (>=1.24,<3 supplies numerical operations and seeded random draws. Python's built-in) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 523 Tm (sqlite3 connects to the checked-in databases.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 493 Tm (Machine learning) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 474 Tm (scikit-learn ==1.6.1 supplies random forest inference and training. Keep the pin with the) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 459 Tm (checked-in model. joblib >=1.3,<2 loads Model/rf_matchup_model.joblib, which the service) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 444 Tm (caches. SciPy is a transitive scikit-learn dependency and is imported directly by an) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 429 Tm (older probability module under Unused.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 399 Tm (Networking and configuration) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 380 Tm (requests >=2.31,<3 calls Groq and is used by older scrapers. python-dotenv >=1.0,<2 reads) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 365 Tm (local .env settings for Groq. Optional AI summaries can add network latency. Legacy) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 350 Tm (scraping also imports beautifulsoup4 and uses pandas HTML parsing.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 320 Tm (Demo and tests) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 301 Tm (nflreadpy ==0.1.5 is isolated in requirements-data-demo.txt. pytest >=8,<10 is in) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 286 Tm (requirements-test.txt. Main.py has an unused pytest import to review. Exact transitive) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 271 Tm (dependency versions depend on the resolved install.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 241 Tm (Manifest status) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 222 Tm (All nine direct entries were copied with their original constraints into pyproject.toml) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 207 Tm (as app, data-demo and test dependency groups. The three requirements files were) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 192 Tm (preserved. Docker still installs from requirements.txt.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R  >>
+endobj
+12 0 obj
+<< /Length 3356 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (nflverse and refresh) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (4 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (Verified upstream) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 632 Tm (The standalone QB demo reads nflverse-data GitHub Releases through nflreadpy. It joins) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 617 Tm (weekly player summary rows with schedules on game_id. Team summary stats are another) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 602 Tm (candidate feed. A separate clean source repo, if one was intended, has not been) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 587 Tm (identified.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 557 Tm (Translate meaning as well as names) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 538 Tm (Map player_display_name, attempts and passing_yards to the application's identity and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 523 Tm (stat concepts. Existing tables include Player, Att, Yds and G. Weekly rows require) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 508 Tm (explicit aggregation to match older totals. Define canonical team and player identity,) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 493 Tm (season and game keys, and handling for aliases and missing data.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 463 Tm (Preserve schedule semantics) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 444 Tm (The legacy CSV uses Winner/tie and Loser/tie. The upstream schedule provides home and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 429 Tm (away teams and scores. Derive the existing roles deliberately, including ties and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 414 Tm (incomplete games. Preserve schedule ordering under fixed inputs because the simulator) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 399 Tm (consumes random draws in row order.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 369 Tm (Detect, import, publish) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 350 Tm (Track player stats and schedules independently. nflverse documents release-level) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 335 Tm (timestamp.json files as an update signal. On a changed release, fetch the relevant data,) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 320 Tm (validate mappings and detect corrections, then publish a complete version. A failed or) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 305 Tm (duplicated job should leave the last good version available.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 275 Tm (Background execution) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 256 Tm (Run the refresh outside the request path so ordinary page loads can serve the current) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 241 Tm (snapshot. A standalone Fargate task is one deployment option. Synchronous reads and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 226 Tm (writes inside that worker are a reasonable starting point. Scope its IAM permissions and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 211 Tm (bind application caches to the published version.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R  >>
+endobj
+14 0 obj
+<< /Length 3130 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (Loading and architecture choices) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (5 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (Streamlit with Python | first choice) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 632 Tm (The smallest change keeps the app in one Python runtime while the code is refactored.) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 617 Tm (Review rerun scope and render only requested data where feasible. Keep expensive first-) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 602 Tm (load or optional work measurable.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 572 Tm (React with a Python API | later option) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 553 Tm (React gives more control over browser-side filtering, navigation and screen-level) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 538 Tm (fetching. It also introduces frontend builds, API contracts and browser tests. Vite can) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 523 Tm (produce static assets, with Node.js used for development and CI. Pilot Player Finder if) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 508 Tm (profiling points to interaction latency.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 478 Tm (Node.js backend | low fit) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 459 Tm (The current model, data preparation, and simulation are Python. A Node backend would call) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 444 Tm (Python or require a port with behavior revalidation. It adds a runtime boundary to a repo) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 429 Tm (already able to serve its model in Python.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 399 Tm (SQLite, S3 and DynamoDB) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 380 Tm (Keep SQLite as the initial backend. S3 can archive raw input and optionally distribute) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 365 Tm (versioned SQLite snapshots. Whole-table reads, name substring search and season) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 350 Tm (simulation favor keeping a bulk read path. DynamoDB is a candidate for proven keyed) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 335 Tm (queries. Team and week alone need season and row identity, and season GSI reads are) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 320 Tm (eventually consistent.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 290 Tm (FastAPI and load balancing) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 271 Tm (Add FastAPI when an HTTP consumer needs refresh triggers, statuses, or app data. An ALB) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 256 Tm (depends on how that service is hosted. The on-demand worker can launch independently) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 241 Tm (through ECS, and the existing Streamlit hosting decision can be handled separately.) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R  >>
+endobj
+16 0 obj
+<< /Length 3443 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (Order of work and verification) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (6 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (1. Trace and clean the code) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 632 Tm (Inventory the supported Streamlit and CLI entry points and their legacy dependencies.) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 617 Tm (Move live helpers behind clear interfaces. Review standalone tools, stale endpoints and) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 602 Tm (writer drift before retirement. Keep the current data in use while checking parity.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 572 Tm (2. Extend the pytest baseline) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 553 Tm (The audit recorded 44 passing tests with pytest -q. The root pytest.py shadows python -m) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 538 Tm (pytest, which exited without running the suite. Extend coverage with representative) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 523 Tm (player and team profiles, saved-model matchup outputs and seeded season results using) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 508 Tm (frozen inputs.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 478 Tm (3. Measure and remove repeated work) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 459 Tm (simulate_many_seasons repeatedly calls a function that reads and filters the same) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 444 Tm (schedule CSV. The UI defaults to 25 runs and allows 250. Measure reading once per batch) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 429 Tm (and compare seeded outputs. Measure the Data Browser separately, where ratings and tab) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 414 Tm (bodies are loaded even when some content is hidden.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 384 Tm (4. Define data access and test nflverse in parallel) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 365 Tm (Extract repository methods around real app queries. Start with SQLite and verify each) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 350 Tm (caller. Compare nflverse mappings against the existing data and document differences) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 335 Tm (before switching the feed.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 305 Tm (5. Deploy a refresh path) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 286 Tm (Publish only validated versions. Use timestamps or verified asset revisions to detect) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 271 Tm (changes, make re-runs safe, and measure freshness and latency. Revisit DynamoDB, FastAPI) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 256 Tm (and React after the access patterns and performance needs are clear.) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 226 Tm (Source notes) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 207 Tm (Repo evidence: frontend_services.py, streamlit_app.py, predict.py, train_rf_data.py,) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 192 Tm (nflverse_qb_demo.py, tests/, Dockerfile and DEPLOYMENT.md. Public references are on the) Tj ET
+BT /F1 11 Tf .13 .19 .27 rg 1 0 0 1 48 177 Tm (next page.) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R /Annots [<< /Type /Annot /Subtype /Link /Rect [48 630 548 643] /Border [0 0 0] /A << /S /URI /URI (https://github.com/nflverse/nflverse-data/releases) >> >> << /Type /Annot /Subtype /Link /Rect [48 581 548 594] /Border [0 0 0] /A << /S /URI /URI (https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html) >> >> << /Type /Annot /Subtype /Link /Rect [48 532 548 545] /Border [0 0 0] /A << /S /URI /URI (https://nflreadpy.nflverse.com/api/load_functions/) >> >> << /Type /Annot /Subtype /Link /Rect [48 483 548 496] /Border [0 0 0] /A << /S /URI /URI (https://docs.streamlit.io/develop/concepts/design/performance) >> >> << /Type /Annot /Subtype /Link /Rect [48 434 548 447] /Border [0 0 0] /A << /S /URI /URI (https://vite.dev/guide/static-deploy.html) >> >> << /Type /Annot /Subtype /Link /Rect [48 385 548 398] /Border [0 0 0] /A << /S /URI /URI (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/standalone-tasks.html) >> >> << /Type /Annot /Subtype /Link /Rect [48 336 548 349] /Border [0 0 0] /A << /S /URI /URI (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) >> >>] >>
+endobj
+18 0 obj
+<< /Length 1766 >>
+stream
+.06 .15 .24 rg 0 685 612 107 re f
+BT /F2 10 Tf .56 .83 .83 rg 1 0 0 1 48 753 Tm (NFL PREDICTION MODEL   /   REFACTOR BRIEF) Tj ET
+BT /F2 29 Tf 1 1 1 rg 1 0 0 1 48 713 Tm (Public references) Tj ET
+.78 .84 .87 RG 48 47 m 564 47 l S
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 48 30 Tm (Repository audit  |  December 2026) Tj ET
+BT /F1 9 Tf .13 .19 .27 rg 1 0 0 1 538 30 Tm (7 / 7) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 651 Tm (nflverse datasets) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 632 Tm (https://github.com/nflverse/nflverse-data/releases) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 602 Tm (nflverse update cadence and automation status) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 583 Tm (https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 553 Tm (nflreadpy load functions) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 534 Tm (https://nflreadpy.nflverse.com/api/load_functions/) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 504 Tm (Streamlit performance guidance) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 485 Tm (https://docs.streamlit.io/develop/concepts/design/performance) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 455 Tm (Vite static deployment) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 436 Tm (https://vite.dev/guide/static-deploy.html) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 406 Tm (ECS standalone tasks) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 387 Tm (https://docs.aws.amazon.com/AmazonECS/latest/developerguide/standalone-tasks.html) Tj ET
+BT /F2 13 Tf .05 .34 .36 rg 1 0 0 1 48 357 Tm (DynamoDB read consistency) Tj ET
+BT /F1 9 Tf .04 .33 .55 rg 1 0 0 1 48 338 Tm (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) Tj ET
+endstream
+endobj
+xref
+0 19
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000155 00000 n 
+0000000225 00000 n 
+0000000300 00000 n 
+0000000437 00000 n 
+0000003606 00000 n 
+0000003743 00000 n 
+0000007154 00000 n 
+0000007292 00000 n 
+0000010606 00000 n 
+0000010745 00000 n 
+0000014154 00000 n 
+0000014293 00000 n 
+0000017476 00000 n 
+0000017615 00000 n 
+0000021111 00000 n 
+0000022390 00000 n 
+trailer
+<< /Size 19 /Root 1 0 R >>
+startxref
+24209
+%%EOF

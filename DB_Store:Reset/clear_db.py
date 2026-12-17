@@ -1,7 +1,7 @@
 import sqlite3
 
 # Path to the ratings database
-ratings_db_path = "Database/nfl_ratings.db"
+ratings_db_path = "database/nfl_ratings.db"
 
 # Connect to the database
 conn = sqlite3.connect(ratings_db_path)

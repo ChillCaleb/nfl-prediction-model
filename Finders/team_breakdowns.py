@@ -1,6 +1,5 @@
 import sqlite3
 import pandas as pd
-import time
 import os
 import sys
 
@@ -8,20 +7,17 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
-from groq_utils import get_groq_api_keys, get_groq_model, post_groq_chat_completion
+from app.console import slow_print
+from app.groq import get_groq_api_keys, get_groq_model, post_groq_chat_completion
+from app.groq_prompts import scouting_prompt
 
 GROQ_MODEL = get_groq_model()
 
 # === Setup ===
-player_db = sqlite3.connect("Database/nfl_player_data.db")
-rating_db = sqlite3.connect("Database/nfl_ratings.db")
+player_db = sqlite3.connect("database/nfl_player_data.db")
+rating_db = sqlite3.connect("database/nfl_ratings.db")
 
-def slow_print(text, delay=0.04):
-    for word in text.split():
-        print(word, end=' ', flush=True)
-        time.sleep(delay)
-    print()
-
+# Request an optional summary of team identity and contributors.
 def generate_team_blurb(team_name, team_stats, top_offense, top_defense):
     if not get_groq_api_keys():
         return "[Team breakdown could not be generated because no Groq API key is set.]"
@@ -31,20 +27,14 @@ def generate_team_blurb(team_name, team_stats, top_offense, top_defense):
     off_players = "\n".join([f"- {row['player']} ({row['pos']}): {row['archetype']}" for _, row in top_offense.iterrows()])
     def_players = "\n".join([f"- {row['player']} ({row['pos']}): {row['archetype']}" for _, row in top_defense.iterrows()])
 
-    summary = f"""
-Write a full NFL team scouting report for the {team_name}.
-
-Top Offensive Contributors:
-{off_players}
-
-Top Defensive Contributors:
-{def_players}
-
-Offensive Team Stats:
-""" + "\n".join([f"{k}: {v}" for k, v in off_stats.items()]) + "\n\nDefensive Team Stats:\n" + "\n".join([f"{k}: {v}" for k, v in def_stats.items()]) + """
-
-Do not mention any numerical values or positions directly. Use the archetypes and data to describe the team's overall tendencies, synergy, standout traits, and schematic identity. Write in complete paragraphs with a confident, analytical tone.
-"""
+    summary = scouting_prompt(
+        f"Write two short paragraphs on the {team_name}. "
+        "Explain its identity and key contributors without listing numbers or positions.",
+        ("Offensive contributors", off_players),
+        ("Defensive contributors", def_players),
+        ("Offense stats", "\n".join(f"{key}: {value}" for key, value in off_stats.items())),
+        ("Defense stats", "\n".join(f"{key}: {value}" for key, value in def_stats.items())),
+    )
 
     payload = {
         "model": GROQ_MODEL,
@@ -64,7 +54,9 @@ Do not mention any numerical values or positions directly. Use the archetypes an
         print("\n❌ API error:", response.status_code, response.text)
         return "[Team breakdown could not be generated due to API error.]"
 
+# Classify a player using the existing position-specific rules.
 def get_archetype(pos, base_row, adv_row, snap_row=None):
+    # Read a stat as a float using the existing missing-value default.
     def val(r, col):
         try: return float(r.get(col, 0)) if col in r else 0.0
         except: return 0.0
@@ -172,6 +164,7 @@ def get_archetype(pos, base_row, adv_row, snap_row=None):
 
     return "Unknown"
 
+# Read team stats and ratings and print the standalone report.
 def run_team_breakdown(team):
     off_team = pd.read_sql_query("SELECT * FROM Offensive_team_ratings WHERE team = ?", rating_db, params=[team])
     def_team = pd.read_sql_query("SELECT * FROM Defensive_team_ratings WHERE team = ?", rating_db, params=[team])
@@ -201,8 +194,10 @@ def run_team_breakdown(team):
     elif rush_yds > 2000: ol_type = "Elite Run Blocker"
     else: ol_type = "Balanced OL"
 
+    # Read a stat as a float using the existing missing-value default.
     def val(r, col): return float(r.get(col, 0)) if col in r and r.get(col) not in [None, ''] else 0.0
 
+    # Resolve each player's archetype from the appropriate stat tables.
     def resolve(df):
         out = []
         for _, row in df.iterrows():

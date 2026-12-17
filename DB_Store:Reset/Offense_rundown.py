@@ -8,8 +8,8 @@ from Ratings.Offense.ol import rate_ol
 from Engine import offense, strength_of_schedule
 from Engine.constants import abbr_to_full, team_name_alias
 
-DB_PATH = "Database/nfl_player_data.db"
-RATINGS_DB_PATH = "Database/nfl_ratings.db"
+DB_PATH = "database/nfl_player_data.db"
+RATINGS_DB_PATH = "database/nfl_ratings.db"
 
 sos_dict, league_avg = strength_of_schedule.get_sos_info()
 

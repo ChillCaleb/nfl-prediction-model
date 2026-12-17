@@ -1,0 +1,44 @@
+# Paste this whole block into the CloudShell VPC environment.
+apply_nfl_model_dev_schema() (
+    set -euo pipefail
+    read -r -p 'Paste RDS endpoint: ' rds_endpoint
+    migration_sql=$(mktemp)
+    trap 'rm -f -- "$migration_sql"' EXIT
+    base64 -d <<'NFL_MIGRATION' | gzip -dc > "$migration_sql"
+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
+SO0v7u5mFvz4DzwOm+CTIAAA
+NFL_MIGRATION
+    PGSSLMODE=require psql -X -h "${rds_endpoint:?Endpoint required}" -p 5432 \
+        -U postgres -d nfl_model_dev -W -v ON_ERROR_STOP=1 -f "$migration_sql" \
+        -c 'SELECT current_database(), version_num FROM public.alembic_version;'
+)
+apply_nfl_model_dev_schema

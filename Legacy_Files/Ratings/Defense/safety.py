@@ -1,6 +1,8 @@
 import pandas as pd
 
+# Calculate a safety's rating from the available stats.
 def rate_safety(row, adv_row=None, snap_count=None, pressures=None, targets=None, completions=None, target_rate=None, bonus=True, verbose=False):
+    # Read a stat using the existing numeric fallback.
     def get_val(r, col):
         try:
             val = r[col] if col in r else 0

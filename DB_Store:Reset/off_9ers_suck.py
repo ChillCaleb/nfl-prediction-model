@@ -8,8 +8,8 @@ from Ratings.Offense.ol import rate_ol
 from Engine import offense, strength_of_schedule
 
 # --- CONFIG ---
-DB_PATH = "Database/nfl_player_data.db"
-RATINGS_DB_PATH = "Database/nfl_ratings.db"
+DB_PATH = "database/nfl_player_data.db"
+RATINGS_DB_PATH = "database/nfl_ratings.db"
 
 # --- GET TEAM NAME FROM 49ers PLAYER ---
 conn = sqlite3.connect(DB_PATH)

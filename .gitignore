@@ -1,5 +1,11 @@
 .env
 Finders/.env
+.venv/
 __pycache__/
 *.pyc
 .DS_Store
+# Keep the two existing tracked artifacts visible after the database move.
+!database/.DS_Store
+!database/__pycache__/
+database/__pycache__/*
+!database/__pycache__/player_database.cpython-311.pyc

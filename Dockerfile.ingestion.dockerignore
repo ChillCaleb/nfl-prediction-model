@@ -1,0 +1,6 @@
+**
+!database/
+!database/models.py
+!ingestion/
+!ingestion/requirements.txt
+!ingestion/weekly_players.py

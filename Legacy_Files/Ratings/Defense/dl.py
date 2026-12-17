@@ -1,6 +1,8 @@
 import pandas as pd
 
+# Calculate a defensive lineman's rating from the available stats.
 def rate_dl(dl_row, adv_row=None, snap_count=None, pressures=None, targets=None, completions=None, tfl=None, bonus=True, verbose=False):
+    # Read a stat using the existing numeric fallback.
     def get_val(row, col):
         try:
             val = row[col] if col in row else 0

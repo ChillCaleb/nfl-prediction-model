@@ -16,8 +16,8 @@ player_breakdown = importlib.util.module_from_spec(spec2)
 spec2.loader.exec_module(player_breakdown)
 get_player_blurb = player_breakdown.get_player_blurb
 
-PLAYER_DB = "Database/nfl_player_data.db"
-RATING_DB = "Database/nfl_ratings.db"
+PLAYER_DB = "database/nfl_player_data.db"
+RATING_DB = "database/nfl_ratings.db"
 
 # Ensure archetype column exists
 conn_check = sqlite3.connect(RATING_DB)
@@ -33,6 +33,7 @@ if "archetype" not in def_cols:
 conn_check.commit()
 conn_check.close()
 
+# Match a player to source rows before classifying their archetype.
 def resolve_archetype(player, pos, base_dfs, adv_dfs, snap_df):
     p_lower = player.lower()
     pos = pos.upper()
@@ -59,6 +60,7 @@ def resolve_archetype(player, pos, base_dfs, adv_dfs, snap_df):
     except Exception:
         return "Unknown"
 
+# Write computed archetypes to the existing ratings tables.
 def store_all_archetypes():
     player_conn = sqlite3.connect(PLAYER_DB)
     rating_conn = sqlite3.connect(RATING_DB)

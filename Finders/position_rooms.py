@@ -2,7 +2,6 @@ import os
 import sys
 import sqlite3
 import pandas as pd
-import time
 import warnings
 
 # Suppress pandas FutureWarnings
@@ -10,14 +9,17 @@ warnings.simplefilter(action='ignore', category=FutureWarning)
 
 # Use player-level blurb generator
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from groq_utils import get_groq_api_keys, get_groq_model, post_groq_chat_completion
+from app.console import slow_print
+from app.groq import get_groq_api_keys, get_groq_model, post_groq_chat_completion
+from app.groq_prompts import scouting_prompt
 from Finders.player_breakdown import get_player_blurb  
 
 GROQ_MODEL = get_groq_model()
 
-PLAYER_DB = "Database/nfl_player_data.db"
-RATING_DB = "Database/nfl_ratings.db"
+PLAYER_DB = "database/nfl_player_data.db"
+RATING_DB = "database/nfl_ratings.db"
 
+# Request an optional summary of a team's position group.
 def generate_room_blurb(position, team, player_blurbs, team_stats):
     if not get_groq_api_keys():
         return "[Room breakdown could not be generated because no Groq API key is set.]"
@@ -25,25 +27,12 @@ def generate_room_blurb(position, team, player_blurbs, team_stats):
     summary = "\n".join([f"{k}: {v}" for k, v in team_stats.items() if isinstance(v, (int, float))])
     player_descriptions = "\n\n".join([f"{pb['Blurb']}" for pb in player_blurbs])
 
-    prompt = f"""
-Write a detailed positional room breakdown for the {team} {position} unit.
-
-Context:
-Team Performance:
-{summary}
-
-Player Scouting Summaries:
-{player_descriptions}
-
-Guidelines:
-- Focus on how these players complement or contrast one another.
-- Identify which archetypes or skill sets stand out or overlap.
-- Use team trends and group dynamics to frame strengths/weaknesses.
-- If multiple players share a style, comment on redundancy or synergy.
-- Avoid repeating stat lines; synthesize the information.
-- Do not use rating numbers or repeat the player names unnecessarily.
-- No emojis, no bullet points.
-"""
+    prompt = scouting_prompt(
+        f"Summarize the {team} {position} room in one short paragraph. "
+        "Explain how the players fit together and identify a strength or gap without quoting ratings.",
+        ("Team performance", summary),
+        ("Player notes", player_descriptions),
+    )
 
     payload = {
         "model": GROQ_MODEL,
@@ -63,12 +52,7 @@ Guidelines:
         print("\n❌ API error:", response.status_code, response.text)
         return "[Room breakdown could not be generated due to API error.]"
 
-def slow_print(text, delay=0.04):
-    for word in text.split():
-        print(word, end=' ', flush=True)
-        time.sleep(delay)
-    print()
-
+# Look up, organize, and report the requested position group.
 def analyze_positional_room(team: str, position: str):
     conn1 = sqlite3.connect(PLAYER_DB)
     conn2 = sqlite3.connect(RATING_DB)

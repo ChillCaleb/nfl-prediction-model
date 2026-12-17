@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aws": {
+      "command": "/workspaces/nfl-prediction-model/.venv/kiro-aws-mcp/bin/mcp-proxy-for-aws",
+      "args": ["https://aws-mcp.us-east-1.api.aws/mcp", "--profile", "nfl-dev"],
+      "env": {
+        "AWS_REGION": "us-east-1",
+        "AWS_DEFAULT_REGION": "us-east-1"
+      },
+      "timeout": 30000,
+      "autoApprove": []
+    }
+  }
+}

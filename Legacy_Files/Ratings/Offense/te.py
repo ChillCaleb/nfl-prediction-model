@@ -2,12 +2,14 @@ import sqlite3
 import pandas as pd
 import os
 
+# Calculate a tight end's rating from the available stats.
 def rate_te(row, return_archetype=False, verbose=False):
     """
     Granular rating system for TEs based on yards, 1Ds, receptions, and errors.
     Archetypes apply additive bonuses.
     """
     try:
+        # Read a stat using the existing numeric fallback.
         def get_val(col):
             if col in row:
                 if verbose:

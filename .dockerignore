@@ -1,6 +1,7 @@
 .git
 .gitignore
 .vscode
+.venv/
 .env
 Finders/.env
 __pycache__/

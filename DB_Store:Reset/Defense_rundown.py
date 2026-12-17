@@ -10,10 +10,11 @@ from Ratings.Defense.safety import rate_safety
 from Engine.constants import abbr_to_full, full_to_abbr, team_name_alias
 
 # --- CONFIG ---
-DB_PATH = "Database/nfl_player_data.db"
-RATINGS_DB_PATH = "Database/nfl_ratings.db"
+DB_PATH = "database/nfl_player_data.db"
+RATINGS_DB_PATH = "database/nfl_ratings.db"
 
 # --- IMPACT FORMULAS BY POSITION ---
+# Calculate a defender's rushing impact for their position group.
 def calc_rushing_impact(def_row, adv_row, group):
     if group == 'D':
         return def_row.get("TFL", 0) + adv_row.get("Run_Stops", 0)
@@ -23,6 +24,7 @@ def calc_rushing_impact(def_row, adv_row, group):
         return def_row.get("Solo", 0)
     return 0
 
+# Calculate a defender's passing impact for their position group.
 def calc_passing_impact(def_row, adv_row, group):
     if group == 'D':
         return def_row.get("Sk", 0) + adv_row.get("Prss", 0)
@@ -34,6 +36,7 @@ def calc_passing_impact(def_row, adv_row, group):
         return def_row.get("Int", 0) + adv_row.get("Prss", 0) + adv_row.get("Tgt_Rate", 0)
     return 0
 
+# Calculate a defender's scoring impact for their position group.
 def calc_scoring_impact(def_row, adv_row, group):
     return def_row.get("Int", 0) - adv_row.get("TD", 0)
 

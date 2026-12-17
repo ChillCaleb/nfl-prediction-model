@@ -1,6 +1,5 @@
 import sqlite3
 import pandas as pd
-import time
 import os
 import sys
 import importlib.util
@@ -9,19 +8,22 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
-from groq_utils import get_groq_api_keys, get_groq_model, post_groq_chat_completion
+from app.console import slow_print
+from app.groq import get_groq_api_keys, get_groq_model, post_groq_chat_completion
+from app.groq_prompts import scouting_prompt
 
 spec = importlib.util.spec_from_file_location("archetype_rules", os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Legacy_Files", "Engine", "archetype_rules.py")))
 archetype_rules = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(archetype_rules)
 get_archetype = archetype_rules.get_archetype
 
-PLAYER_DB = "Database/nfl_player_data.db"
-RATING_DB = "Database/nfl_ratings.db"
+PLAYER_DB = "database/nfl_player_data.db"
+RATING_DB = "database/nfl_ratings.db"
 
 GROQ_MODEL = get_groq_model()
 
 
+# Request an optional scouting paragraph for a player.
 def generate_llm_blurb(player_name, archetype, stats, ratings):
     if not get_groq_api_keys():
         return "[Scouting blurb could not be generated because no Groq API key is set.]"
@@ -29,27 +31,12 @@ def generate_llm_blurb(player_name, archetype, stats, ratings):
     stat_lines = "\n".join([f"{k}: {v}" for k, v in stats.items()])
     rating_lines = "\n".join([f"{k}: {v}" for k, v in ratings.items()])
 
-    prompt = f"""
-Write a professional NFL scouting report for {player_name}, blending data with insight.
-Do not mention any numerical ratings directly. Instead, guide your tone and focus based on context.
-
-Use the following principles:
-- If a player's raw rating is below 50, keep it short and minimal.
-- If raw rating is between 50–79, use a balanced tone.
-- If raw rating is 80+, highlight strengths energetically and back it up with stats.
-- Only highlight passing, rushing, or scoring traits if their rating is above 20.
-- Use the full name of any stat mentioned (e.g., "Yards After Catch" instead of "YAC").
-
-Player Archetype: {archetype}
-
-Ratings:
-{rating_lines}
-
-Stats:
-{stat_lines}
-
-Write in paragraph format with no emojis or section headers.
-"""
+    prompt = scouting_prompt(
+        f"Write a short scouting paragraph for {player_name} ({archetype}). "
+        "Describe role and strongest traits in plain language without quoting rating numbers.",
+        ("Ratings", rating_lines),
+        ("Stats", stat_lines),
+    )
 
     payload = {
         "model": GROQ_MODEL,
@@ -70,6 +57,7 @@ Write in paragraph format with no emojis or section headers.
         return "[Scouting blurb could not be generated due to API error.]"
 
 
+# Read a player's stats and ratings and assemble report context.
 def get_player_blurb(player_name):
     player_lower = player_name.lower()
     conn1 = sqlite3.connect(PLAYER_DB)
@@ -148,13 +136,8 @@ def get_player_blurb(player_name):
     }
 
 
-def slow_print(text, delay=0.04):
-    for word in text.split():
-        print(word, end=' ', flush=True)
-        time.sleep(delay)
-    print()
 
-
+# Print the standalone player report.
 def analyze_player(player_name: str):
     result = get_player_blurb(player_name)
     if result is None:

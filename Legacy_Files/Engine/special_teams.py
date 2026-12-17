@@ -3,6 +3,7 @@
 from Engine.data_loader import get_team_row, get_special_teams_df, update_df
 from sklearn.preprocessing import MinMaxScaler
 
+# Convert a source value using this module's numeric fallback rules.
 def safe_float(value):
     if isinstance(value, str):
         value = value.strip().replace('%', '')
@@ -11,6 +12,7 @@ def safe_float(value):
     except (ValueError, TypeError):
         return 0.0
 
+# Calculate the legacy rating for a team's special teams.
 def calc_special_teams_rating(team_abbr):
     df = get_special_teams_df()
     row = get_team_row(df, team_abbr)
@@ -32,6 +34,7 @@ def calc_special_teams_rating(team_abbr):
 
 from Engine.player_ratings import get_team_positional_ratings
 
+# Expose the special-teams rating through the team and year interface.
 def calculate_special_teams_rating(team_name: str, year: int) -> float:
     ratings = get_team_positional_ratings(team_name, year)
 

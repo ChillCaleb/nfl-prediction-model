@@ -2,6 +2,7 @@ import sqlite3
 import pandas as pd
 import os
 
+# Calculate an offensive lineman's rating using team inputs.
 def rate_ol(passing_df, adv_rush_df, combo_df, verbose=False):
     """
     Rates offensive line as a unit using:
@@ -11,6 +12,7 @@ def rate_ol(passing_df, adv_rush_df, combo_df, verbose=False):
     Applies penalties and scaling to prevent inflation while allowing exceptional units to exceed 100.
     """
     try:
+        # Average the available values using the existing fallback.
         def safe_avg(series):
             try:
                 return pd.to_numeric(series, errors='coerce').mean()

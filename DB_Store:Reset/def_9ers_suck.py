@@ -7,8 +7,8 @@ from Ratings.Defense.lb import rate_lb
 from Ratings.Defense.safety import rate_safety
 
 # --- CONFIG ---
-DB_PATH = "Database/nfl_player_data.db"
-RATINGS_DB_PATH = "Database/nfl_ratings.db"
+DB_PATH = "database/nfl_player_data.db"
+RATINGS_DB_PATH = "database/nfl_ratings.db"
 
 # --- GET TEAM NAME FROM FRED WARNER ---
 conn = sqlite3.connect(DB_PATH)

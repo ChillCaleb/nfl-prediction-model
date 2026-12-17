@@ -14,12 +14,14 @@ from Engine.data_loader import (
     update_df,
 )
 
+# Find the available source column for a named statistic.
 def resolve_column(df, key):
     for variant in column_mappings.get(key, []):
         if variant in df.columns:
             return variant
     raise KeyError(f"❌ No matching column for: {key}")
 
+# Convert a source value using this module's numeric fallback rules.
 def safe_float(value):
     if isinstance(value, str):
         value = value.strip().replace('%', '')
@@ -28,6 +30,7 @@ def safe_float(value):
     except (ValueError, TypeError):
         return 0.0
 
+# Calculate the team's rushing offense rating.
 def calc_rushing_offense(team_abbr, sos_dict, league_avg):
     df = get_rushing_offense_df()
     row = get_team_row(df, team_abbr)
@@ -55,6 +58,7 @@ def calc_rushing_offense(team_abbr, sos_dict, league_avg):
     update_df(team_abbr, rushing_rating=final_score)
     return final_score
 
+# Calculate the team's passing offense rating.
 def calc_passing_offense(team_abbr, sos_dict, league_avg):
     df = get_passing_offense_df()
     row = get_team_row(df, team_abbr)
@@ -84,6 +88,7 @@ def calc_passing_offense(team_abbr, sos_dict, league_avg):
     update_df(team_abbr, passing_rating=final_score)
     return final_score
 
+# Calculate the team's scoring offense rating.
 def calc_scoring_offense(team_abbr, sos_dict, league_avg):
     df_total = get_team_total_offense_df()
     df_situ  = get_team_situational_df()
@@ -129,6 +134,7 @@ def calc_scoring_offense(team_abbr, sos_dict, league_avg):
     update_df(team_abbr, scoring_rating=final_score)
     return final_score
 
+# Combine the rushing, passing, and scoring offense ratings.
 def calc_total_offense(team_abbr, sos_dict, league_avg):
     rushing = calc_rushing_offense(team_abbr, sos_dict, league_avg)
     passing = calc_passing_offense(team_abbr, sos_dict, league_avg)
@@ -140,6 +146,7 @@ def calc_total_offense(team_abbr, sos_dict, league_avg):
 
 from Engine.player_ratings import get_team_positional_ratings
 
+# Return the offense ratings for the requested team and year.
 def calculate_offensive_ratings(team_name: str, year: int) -> dict:
     ratings = get_team_positional_ratings(team_name, year)
 
