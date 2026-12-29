@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && python -c "from urllib.request import urlretrieve; urlretrieve('https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem', '/app/rds-ca.pem')"
 
 COPY database/models.py ./database/models.py
-COPY ingestion/weekly_players.py ./ingestion/weekly_players.py
+COPY ingestion/weekly_players.py ingestion/player_ids.py ingestion/weekly_rosters.py ingestion/quality.py ingestion/team_stats.py ./ingestion/
 USER 10001:10001
 ENTRYPOINT ["python", "-m", "ingestion.weekly_players"]
 CMD ["--season", "2024", "--week", "1"]

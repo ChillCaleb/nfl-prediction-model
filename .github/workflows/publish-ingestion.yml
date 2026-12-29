@@ -1,0 +1,60 @@
+name: Publish ingestion image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'ChillCaleb/nfl-prediction-model' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      REGISTRY: 721644230822.dkr.ecr.us-east-1.amazonaws.com
+      REPOSITORY: nfldevingestion
+      TAG: sha-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and check the ingestion entry point
+        run: |
+          image="$REGISTRY/$REPOSITORY:$TAG"
+          docker build --platform linux/amd64 -f Dockerfile.ingestion -t "$image" .
+          docker run --rm --network none "$image" --help
+
+      - name: Authenticate with GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: us-east-1
+          role-to-assume: arn:aws:iam::721644230822:role/nfl-github-actions
+          role-session-name: ingestion-${{ github.run_id }}-${{ github.run_attempt }}
+          allowed-account-ids: '721644230822'
+
+      - name: Push and verify the ECR digest
+        run: |
+          set -euo pipefail
+          image="$REGISTRY/$REPOSITORY:$TAG"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+          trap 'docker logout "$REGISTRY"' EXIT
+          docker push "$image" | tee "$RUNNER_TEMP/push.log"
+          digest=$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}).*/\1/p' "$RUNNER_TEMP/push.log")
+          if [[ ! "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]; then
+            echo "::error::Could not identify the pushed digest"
+            exit 1
+          fi
+          remote=$(aws ecr batch-get-image --repository-name "$REPOSITORY" \
+            --image-ids "imageTag=$TAG" --query 'images[0].imageId.imageDigest' --output text)
+          if [[ "$remote" != "$digest" ]]; then
+            echo "::error::ECR returned $remote for $image, expected $digest"
+            exit 1
+          fi
+          printf 'Verified image `%s`\n\nDigest `%s`\n' "$image" "$digest" >> "$GITHUB_STEP_SUMMARY"

@@ -4,3 +4,7 @@
 !ingestion/
 !ingestion/requirements.txt
 !ingestion/weekly_players.py
+!ingestion/player_ids.py
+!ingestion/weekly_rosters.py
+!ingestion/quality.py
+!ingestion/team_stats.py

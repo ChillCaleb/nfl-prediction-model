@@ -32,6 +32,18 @@ class Season(Base):
     year: Mapped[int] = mapped_column(primary_key=True)
 
 
+class WeeklyRoster(Base):
+    __tablename__ = "weekly_rosters"
+    __table_args__ = (CheckConstraint("week BETWEEN 1 AND 18", name="weekly_roster_regular_week"),)
+
+    season_year: Mapped[int] = mapped_column(ForeignKey("seasons.year"), primary_key=True)
+    week: Mapped[int] = mapped_column(primary_key=True)
+    player_id: Mapped[str] = mapped_column(ForeignKey("players.gsis_id"), primary_key=True)
+    team_id: Mapped[str] = mapped_column(ForeignKey("teams.id"))
+    source_position: Mapped[str] = mapped_column(String(16))
+    status: Mapped[str] = mapped_column(String(16))
+
+
 class TeamStint(Base):
     __tablename__ = "team_stints"
     __table_args__ = (
@@ -128,6 +140,15 @@ class PlayerTeamSeasonAdvanced(Base):
     player_id: Mapped[str] = mapped_column(ForeignKey("players.gsis_id"), primary_key=True)
     team_id: Mapped[str] = mapped_column(ForeignKey("teams.id"), primary_key=True)
     season_year: Mapped[int] = mapped_column(ForeignKey("seasons.year"), primary_key=True)
+    pocket_time: Mapped[float | None]
+    times_pressured: Mapped[int | None]
+    pressure_pct: Mapped[float | None]
+    times_hurried: Mapped[int | None]
+    times_hit: Mapped[int | None]
+    on_target_throws: Mapped[int | None]
+    bad_throws: Mapped[int | None]
+    throwaways: Mapped[int | None]
+    scrambles: Mapped[int | None]
     rushing_broken_tackles: Mapped[int | None]
     rushing_yards_before_contact_per_attempt: Mapped[float | None]
     receiving_first_downs: Mapped[int | None]
@@ -154,6 +175,9 @@ class TeamGameStats(Base):
     game_id: Mapped[str] = mapped_column(String(32), primary_key=True)
     team_id: Mapped[str] = mapped_column(String(8), primary_key=True)
     points_for: Mapped[int]
+    fumbles_lost: Mapped[int | None]
+    third_down_conversions: Mapped[int | None]
+    third_down_attempts: Mapped[int | None]
     rushing_yards: Mapped[int | None]
     rushing_attempts: Mapped[int | None]
     rushing_tds: Mapped[int | None]
@@ -170,6 +194,22 @@ class TeamGameStats(Base):
     field_goals_attempted: Mapped[int | None]
     extra_points_made: Mapped[int | None]
     extra_points_attempted: Mapped[int | None]
+    punts: Mapped[int | None]
+    punt_yards: Mapped[int | None]
+    punt_net_yards: Mapped[int | None]
+    punts_inside_20: Mapped[int | None]
+    punt_touchbacks: Mapped[int | None]
+    punts_blocked: Mapped[int | None]
+    field_goals_blocked: Mapped[int | None]
+    extra_points_blocked: Mapped[int | None]
+    kickoff_returns: Mapped[int | None]
+    kickoff_return_yards: Mapped[int | None]
+    punt_returns: Mapped[int | None]
+    punt_return_yards: Mapped[int | None]
+    special_teams_tds: Mapped[int | None]
+    kickoff_attempts: Mapped[int | None]
+    kickoff_touchbacks: Mapped[int | None]
+    kickoff_distance_yards: Mapped[int | None]
 
 
 class RatingRun(Base):
